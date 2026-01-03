@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Montie's Minds - Everyday Montessori at Home Interactive Workbook</title>
+    <title>Monties Minds - Everyday Montessori at Home Workbook</title>
     <style>
         * {
             margin: 0;
@@ -12,10 +12,10 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background-color: #EFECE6;
-            color: #503724;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
+            color: #503724;
+            background-color: #EFECE6;
             overflow-x: hidden;
         }
 
@@ -25,38 +25,63 @@
             padding: 0 2rem;
         }
 
-        /* Background Decorative Elements */
+        h1, h2, h3 {
+            color: #503724;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
         .blob {
             position: absolute;
             border-radius: 50%;
             filter: blur(80px);
             opacity: 0.3;
-            z-index: 0;
-            pointer-events: none;
+            z-index: -1;
         }
 
         .blob-1 {
-            width: 500px;
-            height: 500px;
+            width: 400px;
+            height: 400px;
             background: linear-gradient(135deg, #8C7467, #DED8CD);
-            top: -200px;
+            top: -100px;
             right: -100px;
         }
 
         .blob-2 {
-            width: 400px;
-            height: 400px;
+            width: 350px;
+            height: 350px;
             background: linear-gradient(135deg, #DED8CD, #8C7467);
-            bottom: 200px;
-            left: -150px;
+            bottom: 100px;
+            left: -100px;
         }
 
         .blob-3 {
-            width: 350px;
-            height: 350px;
+            width: 300px;
+            height: 300px;
             background: linear-gradient(135deg, #8C7467, #DED8CD);
             top: 50%;
-            right: -100px;
+            right: 10%;
         }
 
         /* Hero Section */
@@ -66,87 +91,91 @@
             overflow: hidden;
         }
 
-        .hero-content {
+        .hero-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 3rem;
             align-items: center;
-            position: relative;
-            z-index: 1;
         }
 
-        .hero-left {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+        .hero-content {
+            text-align: left;
         }
 
         .badge {
             display: inline-block;
-            background: linear-gradient(135deg, #8C7467, #a68876);
+            background: linear-gradient(135deg, #8C7467, #DED8CD);
             color: white;
-            padding: 0.5rem 1.25rem;
+            padding: 0.5rem 1.5rem;
             border-radius: 2rem;
             font-size: 0.875rem;
             font-weight: 600;
-            width: fit-content;
-            box-shadow: 0 4px 12px rgba(140, 116, 103, 0.3);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(140, 116, 103, 0.2);
         }
 
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #503724;
-            line-height: 1.2;
-            margin-bottom: 0.5rem;
+        .hero h1 {
+            margin-bottom: 1rem;
         }
 
-        .subheadline {
+        .hero-subheadline {
             font-size: 1.125rem;
             color: #503724;
             opacity: 0.9;
-            margin-bottom: 1rem;
+            margin-bottom: 2rem;
         }
 
         .hero-features {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 1rem;
+            list-style: none;
+            margin-bottom: 2rem;
         }
 
-        .feature-item {
+        .hero-features li {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            margin-bottom: 0.75rem;
             font-size: 1rem;
         }
 
-        .checkmark {
+        .hero-features li::before {
+            content: "✓";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             width: 24px;
             height: 24px;
             background-color: #8C7467;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
             color: white;
+            border-radius: 50%;
+            margin-right: 0.75rem;
             font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 2rem;
+            box-shadow: 0 20px 60px rgba(80, 55, 36, 0.2);
         }
 
         .cta-button {
             display: inline-block;
-            background: linear-gradient(135deg, #8C7467, #a68876);
+            background: linear-gradient(135deg, #8C7467, #6b5a4f);
             color: white;
             padding: 1rem 2.5rem;
-            border-radius: 2rem;
-            font-size: 1.125rem;
-            font-weight: 700;
+            border-radius: 3rem;
             text-decoration: none;
+            font-weight: 600;
+            font-size: 1.125rem;
             transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(140, 116, 103, 0.4);
-            text-align: center;
+            box-shadow: 0 8px 25px rgba(140, 116, 103, 0.3);
+            border: none;
+            cursor: pointer;
             min-height: 48px;
             display: inline-flex;
             align-items: center;
@@ -155,22 +184,14 @@
 
         .cta-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(140, 116, 103, 0.5);
-        }
-
-        .hero-right img {
-            width: 100%;
-            height: auto;
-            border-radius: 2rem;
-            box-shadow: 0 20px 60px rgba(80, 55, 36, 0.2);
+            box-shadow: 0 12px 35px rgba(140, 116, 103, 0.4);
         }
 
         /* Featured Product Section */
         .featured-product {
-            position: relative;
             padding: 6rem 0;
-            background: white;
-            overflow: hidden;
+            background-color: white;
+            position: relative;
         }
 
         .product-grid {
@@ -188,16 +209,15 @@
         }
 
         .product-content h2 {
-            font-size: 2rem;
             color: #503724;
             margin-bottom: 1rem;
         }
 
         .price {
             font-size: 3rem;
-            font-weight: 800;
+            font-weight: 700;
             color: #8C7467;
-            margin: 1rem 0;
+            margin: 1.5rem 0;
         }
 
         .trust-badges {
@@ -220,38 +240,37 @@
         }
 
         .benefit-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            list-style: none;
             margin: 2rem 0;
         }
 
-        .benefit-item {
+        .benefit-list li {
             display: flex;
             align-items: flex-start;
-            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
         }
 
-        .benefit-check {
-            color: #8C7467;
-            font-size: 1.25rem;
+        .benefit-list li::before {
+            content: "✓";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background-color: #8C7467;
+            color: white;
+            border-radius: 50%;
+            margin-right: 0.75rem;
             font-weight: bold;
             flex-shrink: 0;
+            margin-top: 2px;
         }
 
         /* Benefits Grid */
-        .benefits-section {
-            position: relative;
+        .benefits {
             padding: 6rem 0;
-            overflow: hidden;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            color: #503724;
-            margin-bottom: 3rem;
-            font-weight: 800;
+            position: relative;
         }
 
         .benefits-grid {
@@ -264,13 +283,14 @@
             background: white;
             padding: 2rem;
             border-radius: 1.5rem;
-            box-shadow: 0 8px 24px rgba(80, 55, 36, 0.08);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(80, 55, 36, 0.08);
             transition: all 0.3s ease;
         }
 
         .benefit-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 32px rgba(80, 55, 36, 0.12);
+            box-shadow: 0 15px 40px rgba(80, 55, 36, 0.12);
         }
 
         .benefit-icon {
@@ -280,110 +300,100 @@
 
         .benefit-card h3 {
             font-size: 1.25rem;
-            color: #503724;
             margin-bottom: 0.75rem;
         }
 
         .benefit-card p {
             font-size: 0.9375rem;
-            color: #503724;
             opacity: 0.8;
+            margin-bottom: 0;
         }
 
         /* Feature Showcase */
         .feature-showcase {
             padding: 6rem 0;
-            background: white;
-            position: relative;
-            overflow: hidden;
+            background-color: white;
         }
 
-        .feature-showcase:nth-of-type(even) {
-            background: #EFECE6;
+        .feature-showcase:nth-of-type(odd) {
+            background-color: #EFECE6;
         }
 
-        .feature-content {
+        .feature-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4rem;
             align-items: center;
         }
 
-        .feature-content.reverse {
+        .feature-grid.reverse {
             direction: rtl;
         }
 
-        .feature-content.reverse > * {
+        .feature-grid.reverse > * {
             direction: ltr;
-        }
-
-        .feature-text h2 {
-            font-size: 2rem;
-            color: #503724;
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-text p {
-            font-size: 1.0625rem;
-            line-height: 1.8;
-            margin-bottom: 1rem;
         }
 
         .feature-image img {
             width: 100%;
             height: auto;
             border-radius: 1.5rem;
-            box-shadow: 0 20px 60px rgba(80, 55, 36, 0.15);
+            box-shadow: 0 15px 45px rgba(80, 55, 36, 0.12);
+        }
+
+        .feature-content h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-content p {
+            font-size: 1.0625rem;
+            line-height: 1.7;
         }
 
         /* Target Audience */
         .target-audience {
             padding: 6rem 0;
-            background: linear-gradient(135deg, #8C7467, #a68876);
-            color: white;
-            position: relative;
-            overflow: hidden;
+            background-color: white;
+            text-align: center;
         }
 
         .target-audience h2 {
-            text-align: center;
-            font-size: 2rem;
             margin-bottom: 3rem;
-            color: white;
         }
 
         .audience-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
             max-width: 800px;
             margin: 0 auto;
+            text-align: left;
+            list-style: none;
         }
 
-        .audience-item {
+        .audience-list li {
             display: flex;
             align-items: flex-start;
-            gap: 1rem;
-            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+            font-size: 1.125rem;
             padding: 1.5rem;
+            background-color: #EFECE6;
             border-radius: 1rem;
-            backdrop-filter: blur(10px);
         }
 
-        .audience-check {
+        .audience-list li::before {
+            content: "👋";
             font-size: 1.5rem;
+            margin-right: 1rem;
             flex-shrink: 0;
-        }
-
-        .audience-item p {
-            font-size: 1.0625rem;
-            line-height: 1.6;
         }
 
         /* Testimonials */
         .testimonials {
             padding: 6rem 0;
-            background: white;
+            background-color: #EFECE6;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            margin-bottom: 3rem;
         }
 
         .testimonials-grid {
@@ -393,10 +403,10 @@
         }
 
         .testimonial-card {
-            background: #EFECE6;
+            background: white;
             padding: 2rem;
             border-radius: 1.5rem;
-            box-shadow: 0 8px 24px rgba(80, 55, 36, 0.08);
+            box-shadow: 0 10px 30px rgba(80, 55, 36, 0.08);
         }
 
         .stars {
@@ -406,15 +416,14 @@
         }
 
         .testimonial-text {
-            font-size: 1rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
             font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
         }
 
         .testimonial-author {
-            font-weight: 700;
-            color: #503724;
+            font-weight: 600;
+            color: #8C7467;
         }
 
         .testimonial-role {
@@ -425,7 +434,12 @@
         /* FAQ Section */
         .faq {
             padding: 6rem 0;
-            background: #EFECE6;
+            background-color: white;
+        }
+
+        .faq h2 {
+            text-align: center;
+            margin-bottom: 3rem;
         }
 
         .faq-container {
@@ -434,23 +448,23 @@
         }
 
         details {
-            background: white;
+            background: #EFECE6;
             margin-bottom: 1rem;
             border-radius: 1rem;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(80, 55, 36, 0.06);
+            box-shadow: 0 4px 15px rgba(80, 55, 36, 0.05);
         }
 
         summary {
             padding: 1.5rem;
+            font-weight: 600;
             font-size: 1.125rem;
-            font-weight: 700;
-            color: #503724;
             cursor: pointer;
             list-style: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: all 0.3s ease;
         }
 
         summary::-webkit-details-marker {
@@ -458,26 +472,29 @@
         }
 
         summary::after {
-            content: '+';
+            content: "+";
             font-size: 1.5rem;
-            font-weight: 400;
-            color: #8C7467;
+            font-weight: 300;
+            transition: transform 0.3s ease;
         }
 
         details[open] summary::after {
-            content: '−';
+            transform: rotate(45deg);
+        }
+
+        details[open] summary {
+            background-color: #DED8CD;
         }
 
         .faq-answer {
-            padding: 0 1.5rem 1.5rem 1.5rem;
-            color: #503724;
+            padding: 0 1.5rem 1.5rem;
             line-height: 1.7;
         }
 
         /* Final CTA */
         .final-cta {
             padding: 6rem 0;
-            background: linear-gradient(135deg, #8C7467, #a68876);
+            background: linear-gradient(135deg, #8C7467, #6b5a4f);
             color: white;
             text-align: center;
             position: relative;
@@ -485,9 +502,8 @@
         }
 
         .final-cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
             color: white;
+            margin-bottom: 1rem;
         }
 
         .final-cta p {
@@ -498,26 +514,17 @@
 
         .final-cta .price {
             color: white;
-            font-size: 3.5rem;
             margin: 1.5rem 0;
         }
 
-        .cta-button-white {
+        .cta-button-light {
             background: white;
             color: #8C7467;
-            padding: 1.25rem 3rem;
-            border-radius: 2rem;
-            font-size: 1.25rem;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
         }
 
-        .cta-button-white:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        .cta-button-light:hover {
+            background: #EFECE6;
+            color: #503724;
         }
 
         /* Mobile Responsive */
@@ -526,46 +533,54 @@
                 padding: 0 1.5rem;
             }
 
-            .hero {
-                padding: 3rem 0;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
             h1 {
                 font-size: 1.75rem;
             }
 
-            .subheadline {
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            p {
+                font-size: 0.9375rem;
+            }
+
+            .hero {
+                padding: 4rem 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-subheadline {
                 font-size: 1rem;
             }
 
             .cta-button {
                 width: 100%;
                 padding: 1rem 1.5rem;
+                font-size: 1rem;
             }
 
             .featured-product,
-            .benefits-section,
+            .benefits,
             .feature-showcase,
             .target-audience,
             .testimonials,
             .faq,
             .final-cta {
-                padding: 3rem 0;
+                padding: 4rem 0;
             }
 
-            .product-grid,
-            .feature-content {
+            .product-grid {
                 grid-template-columns: 1fr;
                 gap: 2rem;
-            }
-
-            .feature-content.reverse {
-                direction: ltr;
             }
 
             .benefits-grid {
@@ -573,40 +588,81 @@
                 gap: 1.5rem;
             }
 
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .feature-grid.reverse {
+                direction: ltr;
+            }
+
             .testimonials-grid {
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
             }
 
-            .section-title,
-            .product-content h2,
-            .feature-text h2 {
+            .trust-badges {
+                gap: 1rem;
+            }
+
+            .trust-badge {
+                font-size: 0.8125rem;
+            }
+
+            .price {
+                font-size: 2.5rem;
+            }
+
+            .blob {
+                filter: blur(60px);
+            }
+
+            .blob-1 {
+                width: 300px;
+                height: 300px;
+            }
+
+            .blob-2 {
+                width: 250px;
+                height: 250px;
+            }
+
+            .blob-3 {
+                width: 200px;
+                height: 200px;
+            }
+
+            .audience-list li {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+
+            summary {
+                font-size: 1rem;
+                padding: 1.25rem;
+            }
+
+            .final-cta p {
+                font-size: 1.0625rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
                 font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.375rem;
+            }
+
+            .hero {
+                padding: 3rem 0;
             }
 
             .price {
                 font-size: 2rem;
-            }
-
-            .final-cta h2 {
-                font-size: 1.75rem;
-            }
-
-            .final-cta p {
-                font-size: 1rem;
-            }
-
-            .final-cta .price {
-                font-size: 2.5rem;
-            }
-
-            .trust-badges {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .blob {
-                display: none;
             }
         }
     </style>
@@ -616,29 +672,20 @@
     <section class="hero">
         <div class="blob blob-1"></div>
         <div class="container">
-            <div class="hero-content">
-                <div class="hero-left">
-                    <span class="badge">✨ Trusted by 5,000+ Parents</span>
-                    <h1>Transform Your Home Into a Montessori Paradise</h1>
-                    <p class="subheadline">The Interactive Workbook That Helps Busy Parents Integrate Montessori Principles Into Daily Life—No Expensive Materials or Formal Training Required</p>
-                    <div class="hero-features">
-                        <div class="feature-item">
-                            <span class="checkmark">✓</span>
-                            <span>Simple, screen-free activities using everyday household items</span>
-                        </div>
-                        <div class="feature-item">
-                            <span class="checkmark">✓</span>
-                            <span>Designed for working parents with limited time and prep</span>
-                        </div>
-                        <div class="feature-item">
-                            <span class="checkmark">✓</span>
-                            <span>Builds independence, fine motor skills, and sensory development</span>
-                        </div>
-                    </div>
-                    <a href="https://advaice.io" class="cta-button">Get Instant Access Now</a>
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="badge">✨ Transform Your Home Into a Montessori Haven</span>
+                    <h1>Everyday Montessori Activities That Busy Parents Actually Have Time For</h1>
+                    <p class="hero-subheadline">A practical, screen-free workbook designed for working parents who want to nurture independence and creativity in their 3-5 year olds—without expensive materials or hours of prep time.</p>
+                    <ul class="hero-features">
+                        <li>Simple activities using household items you already own</li>
+                        <li>Develop independence, fine motor skills, and sensory awareness</li>
+                        <li>No formal training or expensive Montessori materials needed</li>
+                    </ul>
+                    <a href="https://advaice.io" class="cta-button">Get Instant Access for $39.95</a>
                 </div>
-                <div class="hero-right">
-                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/monties-minds/hero.png" alt="Parent and child using Montie's Minds workbook">
+                <div class="hero-image">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/monties-minds/hero.png" alt="Parent and child enjoying Montessori activities together">
                 </div>
             </div>
         </div>
@@ -646,16 +693,18 @@
 
     <!-- Featured Product Section -->
     <section class="featured-product">
+        <div class="blob blob-2"></div>
         <div class="container">
             <div class="product-grid">
                 <div class="product-image">
-                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/monties-minds/product.png" alt="Montie's Minds Interactive Workbook">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/monties-minds/product.png" alt="Monties Minds Interactive Workbook">
                 </div>
                 <div class="product-content">
-                    <h2>Montie's Minds: Everyday Montessori at Home</h2>
-                    <p>An Interactive Workbook for Busy Parents of 3-5 Year Olds</p>
+                    <h2>Monties Minds: Everyday Montessori at Home</h2>
+                    <p>An interactive workbook specifically designed for busy parents of 3-5 year olds who want the benefits of Montessori education without the overwhelm, expensive materials, or time-consuming preparation.</p>
                     <div class="price">$39.95</div>
-                    <a href="https://advaice.io" class="cta-button">Buy Now - Instant Digital Download</a>
+                    <a href="https://advaice.io" class="cta-button">Buy Now - Instant Digital Access</a>
+                    
                     <div class="trust-badges">
                         <div class="trust-badge">
                             <span class="trust-icon">🔒</span>
@@ -663,57 +712,49 @@
                         </div>
                         <div class="trust-badge">
                             <span class="trust-icon">🛡️</span>
-                            <span>30-Day Money-Back Guarantee</span>
+                            <span>Money-Back Guarantee</span>
                         </div>
                         <div class="trust-badge">
                             <span class="trust-icon">⚡</span>
                             <span>Instant Access</span>
                         </div>
                     </div>
-                    <div class="benefit-list">
-                        <div class="benefit-item">
-                            <span class="benefit-check">✓</span>
-                            <span><strong>50+ Ready-to-Use Activities</strong> that require no special materials or expensive Montessori tools</span>
-                        </div>
-                        <div class="benefit-item">
-                            <span class="benefit-check">✓</span>
-                            <span><strong>Step-by-Step Guidance</strong> for creating a Montessori-aligned environment in any home</span>
-                        </div>
-                        <div class="benefit-item">
-                            <span class="benefit-check">✓</span>
-                            <span><strong>Time-Saving Solutions</strong> designed specifically for busy working parents and caregivers</span>
-                        </div>
-                    </div>
+
+                    <ul class="benefit-list">
+                        <li>Step-by-step activities using items you already have at home</li>
+                        <li>Builds independence, concentration, and fine motor skills naturally</li>
+                        <li>Screen-free engagement that develops your child's creativity and confidence</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Benefits Grid -->
-    <section class="benefits-section">
-        <div class="blob blob-2"></div>
+    <section class="benefits">
+        <div class="blob blob-3"></div>
         <div class="container">
-            <h2 class="section-title">Why Parents Love Montie's Minds</h2>
+            <h2 style="text-align: center; margin-bottom: 3rem;">Why Parents Love Monties Minds</h2>
             <div class="benefits-grid">
                 <div class="benefit-card">
-                    <div class="benefit-icon">⏱️</div>
-                    <h3>Saves Precious Time</h3>
-                    <p>No more hours spent researching activities or preparing complex materials. Everything is laid out in simple, actionable steps.</p>
+                    <div class="benefit-icon">⏰</div>
+                    <h3>Time-Saving</h3>
+                    <p>Each activity takes 15 minutes or less with minimal setup. Perfect for busy schedules and tired evenings.</p>
                 </div>
                 <div class="benefit-card">
-                    <div class="benefit-icon">💰</div>
-                    <h3>Budget-Friendly</h3>
-                    <p>Use items you already have at home—no need to invest in expensive Montessori materials or specialized equipment.</p>
+                    <div class="benefit-icon">🏠</div>
+                    <h3>Use What You Have</h3>
+                    <p>No expensive Montessori materials needed. Activities use common household items like spoons, buttons, and water.</p>
                 </div>
                 <div class="benefit-card">
                     <div class="benefit-icon">🎯</div>
-                    <h3>Developmentally Appropriate</h3>
-                    <p>Every activity is specifically designed for 3-5 year olds, supporting their natural development and learning pace.</p>
+                    <h3>Developmentally Perfect</h3>
+                    <p>Carefully designed for 3-5 year olds to build independence, focus, and essential life skills naturally.</p>
                 </div>
                 <div class="benefit-card">
-                    <div class="benefit-icon">🌟</div>
-                    <h3>Builds Independence</h3>
-                    <p>Watch your child gain confidence and self-sufficiency through activities that encourage autonomous learning and problem-solving.</p>
+                    <div class="benefit-icon">📱</div>
+                    <h3>Screen-Free Engagement</h3>
+                    <p>Give your child meaningful, hands-on learning experiences that develop real-world skills and creativity.</p>
                 </div>
             </div>
         </div>
@@ -722,15 +763,14 @@
     <!-- Feature Showcase 1 -->
     <section class="feature-showcase">
         <div class="container">
-            <div class="feature-content">
-                <div class="feature-text">
-                    <h2>Screen-Free Activities That Actually Engage Your Child</h2>
-                    <p>In today's digital world, finding meaningful screen-free activities can feel impossible. Montie's Minds provides dozens of hands-on, sensory-rich activities that captivate your child's attention naturally.</p>
-                    <p>Each activity is designed to promote fine motor development, concentration, and practical life skills—all while using simple materials like rice, water, wooden spoons, and buttons you already have in your home.</p>
-                    <p>Your child will be so engaged in pouring, sorting, transferring, and creating that they won't even miss screen time. And you'll love watching them develop independence and confidence with every activity.</p>
-                </div>
+            <div class="feature-grid">
                 <div class="feature-image">
-                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/monties-minds/feature1.png" alt="Child engaged in Montessori activity">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/monties-minds/feature1.png" alt="Inside pages of Monties Minds workbook">
+                </div>
+                <div class="feature-content">
+                    <h2>Simple, Visual Instructions That Actually Make Sense</h2>
+                    <p>No confusing jargon or complicated setups. Each activity includes clear, step-by-step instructions with photos showing exactly what to do. You'll know exactly which materials to gather (from your kitchen or bathroom), how to set up the activity, and what to say to guide your child.</p>
+                    <p>Every page includes helpful parent tips, developmental milestones being addressed, and simple variations to keep activities fresh and engaging as your child grows.</p>
                 </div>
             </div>
         </div>
@@ -739,15 +779,14 @@
     <!-- Feature Showcase 2 -->
     <section class="feature-showcase">
         <div class="container">
-            <div class="feature-content reverse">
-                <div class="feature-text">
-                    <h2>Create a Montessori Environment Without the Overwhelm</h2>
-                    <p>You don't need to completely renovate your home or spend thousands on specialized furniture. Montie's Minds shows you exactly how to create a Montessori-inspired space using what you already own.</p>
-                    <p>Learn simple organization strategies, discover which everyday items double as perfect Montessori materials, and understand the core principles that make any space conducive to independent learning.</p>
-                    <p>Our workbook includes practical layouts, shopping lists for budget items, and troubleshooting tips for common challenges—all written in plain language without confusing jargon.</p>
+            <div class="feature-grid reverse">
+                <div class="feature-content">
+                    <h2>Create a Montessori Environment Without Breaking the Bank</h2>
+                    <p>Forget expensive wooden toys and specialized materials. Monties Minds shows you how to transform your existing space into a Montessori-aligned environment that promotes independence and learning.</p>
+                    <p>You'll discover how to organize your home so your child can do more on their own—from setting the table to cleaning up spills—building confidence and essential life skills every single day. The workbook includes practical room-by-room guides and simple DIY adaptations that cost nothing.</p>
                 </div>
                 <div class="feature-image">
-                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/monties-minds/feature2.png" alt="Montessori home environment">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/monties-minds/feature2.png" alt="Child-friendly Montessori home environment">
                 </div>
             </div>
         </div>
@@ -756,54 +795,39 @@
     <!-- Target Audience -->
     <section class="target-audience">
         <div class="container">
-            <h2>Is Montie's Minds Right For You?</h2>
-            <div class="audience-list">
-                <div class="audience-item">
-                    <span class="audience-check">✓</span>
-                    <p><strong>Working Parents</strong> who want to incorporate Montessori principles but struggle with time constraints and complex prep work</p>
-                </div>
-                <div class="audience-item">
-                    <span class="audience-check">✓</span>
-                    <p><strong>Stay-at-Home Caregivers</strong> looking for structured, meaningful activities that promote independence and reduce screen time</p>
-                </div>
-                <div class="audience-item">
-                    <span class="audience-check">✓</span>
-                    <p><strong>Parents of 3-5 Year Olds</strong> who feel overwhelmed by traditional Montessori resources that require expensive materials or formal training</p>
-                </div>
-                <div class="audience-item">
-                    <span class="audience-check">✓</span>
-                    <p><strong>Budget-Conscious Families</strong> who want to provide quality early education without investing in costly specialized equipment</p>
-                </div>
-                <div class="audience-item">
-                    <span class="audience-check">✓</span>
-                    <p><strong>Anyone</strong> who wants simple, actionable activities that actually work with real-life schedules and household resources</p>
-                </div>
-            </div>
+            <h2>Is Monties Minds Right For You?</h2>
+            <ul class="audience-list">
+                <li>You're a working parent juggling career and family, wanting meaningful connection time with your child that doesn't involve screens</li>
+                <li>You're a stay-at-home caregiver seeking structured, purposeful activities that keep your 3-5 year old engaged and learning</li>
+                <li>You love the idea of Montessori education but feel overwhelmed by the materials, costs, and complexity</li>
+                <li>You want your child to develop independence, confidence, and practical life skills but don't know where to start</li>
+                <li>You're tired of Pinterest activities that require hours of prep and create huge messes with minimal learning value</li>
+            </ul>
         </div>
     </section>
 
     <!-- Testimonials -->
     <section class="testimonials">
         <div class="container">
-            <h2 class="section-title">What Parents Are Saying</h2>
+            <h2>What Parents Are Saying</h2>
             <div class="testimonials-grid">
                 <div class="testimonial-card">
                     <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"As a full-time working mom, I never thought I could implement Montessori at home. This workbook changed everything! The activities take 5-10 minutes to set up, and my daughter stays engaged for 30+ minutes. It's been a game-changer for our evenings."</p>
-                    <div class="testimonial-author">Sarah Mitchell</div>
+                    <p class="testimonial-text">"As a full-time working mom, I felt guilty about not doing 'enough' with my 4-year-old. Monties Minds changed everything! The activities are so simple and quick, and my daughter actually ASKS to do them. I finally feel like a good parent."</p>
+                    <div class="testimonial-author">Sarah M.</div>
                     <div class="testimonial-role">Working Mom of Two</div>
                 </div>
                 <div class="testimonial-card">
                     <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"I was spending so much time on Pinterest trying to find activities that my 4-year-old would actually do. Montie's Minds has everything organized and explained so clearly. My son's independence has grown tremendously in just 3 weeks!"</p>
-                    <div class="testimonial-author">David Chen</div>
-                    <div class="testimonial-role">Stay-at-Home Dad</div>
+                    <p class="testimonial-text">"I was spending hundreds on Montessori materials and still felt lost. This workbook showed me I already had everything I needed at home! My son's independence has skyrocketed—he can pour his own juice, help with laundry, and clean up after himself."</p>
+                    <div class="testimonial-author">Jennifer L.</div>
+                    <div class="testimonial-role">Stay-at-Home Parent</div>
                 </div>
                 <div class="testimonial-card">
                     <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"Best $40 I've ever spent! I was intimidated by Montessori before, but this workbook makes it so approachable. We've already done 15 activities using things from our kitchen. My twins love the independence, and I love the peace and quiet!"</p>
-                    <div class="testimonial-author">Jessica Rodriguez</div>
-                    <div class="testimonial-role">Mom of 3-Year-Old Twins</div>
+                    <p class="testimonial-text">"No more guilt about screen time! These activities keep my 3-year-old busy for 20-30 minutes while I make dinner. She's learning, I'm cooking, and everyone's happy. The best $40 I've spent on parenting resources."</p>
+                    <div class="testimonial-author">Michael T.</div>
+                    <div class="testimonial-role">Dad of Three</div>
                 </div>
             </div>
         </div>
@@ -812,30 +836,30 @@
     <!-- FAQ Section -->
     <section class="faq">
         <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
+            <h2>Frequently Asked Questions</h2>
             <div class="faq-container">
                 <details>
-                    <summary>Do I need expensive Montessori materials to use this workbook?</summary>
+                    <summary>Do I need any special materials or expensive Montessori equipment?</summary>
                     <div class="faq-answer">
-                        <p>Absolutely not! That's the whole point of Montie's Minds. Every activity is designed using common household items like rice, beans, water, wooden spoons, buttons, and containers you already own. We specifically created this workbook for busy parents who don't have time or budget for specialized materials.</p>
+                        <p>Not at all! That's the whole point of Monties Minds. Every activity uses common household items you likely already have—things like spoons, buttons, water, clothespins, measuring cups, and sponges. We specifically designed this workbook for busy parents who don't have time or money to invest in specialized materials. If you have a kitchen and bathroom, you have everything you need.</p>
                     </div>
                 </details>
                 <details>
-                    <summary>How long do the activities take to set up?</summary>
+                    <summary>How much time do these activities take? I barely have time to breathe!</summary>
                     <div class="faq-answer">
-                        <p>Most activities take 5-10 minutes to set up. We understand you're busy, so every activity includes a quick-prep indicator and clearly lists exactly what you need. Many activities can even be set up the night before so they're ready when you need them.</p>
+                        <p>We get it—you're exhausted! Each activity is designed to take 15 minutes or less, with setup included. Most can be done while you're making dinner or folding laundry. The beauty of Montessori is that children work independently once they understand the activity, so you can supervise while getting other things done. Many parents find their child stays engaged for 20-30 minutes once they get started.</p>
                     </div>
                 </details>
                 <details>
-                    <summary>Will this work if I have no Montessori experience?</summary>
+                    <summary>I have no experience with Montessori. Will I be able to do this?</summary>
                     <div class="faq-answer">
-                        <p>Yes! Montie's Minds is specifically designed for parents with no Montessori background. We explain the core principles in simple terms and show you exactly how to implement them in your daily routine. No jargon, no complicated theory—just practical, actionable guidance.</p>
+                        <p>Absolutely! Monties Minds was created specifically for parents with zero Montessori training. Every activity includes clear, step-by-step instructions with photos, explanations of what your child is learning, and tips for what to say and do. Think of it as having a Montessori teacher guiding you through each activity. If you can follow a simple recipe, you can do these activities with your child.</p>
                     </div>
                 </details>
                 <details>
-                    <summary>What if my child isn't interested in the activities?</summary>
+                    <summary>What if my child isn't interested or won't participate?</summary>
                     <div class="faq-answer">
-                        <p>The workbook includes troubleshooting tips and modifications for different interests and developmental stages. We also provide guidance on how to present activities in ways that naturally attract your child's attention. Plus, with 50+ activities to choose from, you'll find plenty that match your child's unique interests. And remember, you're backed by our 30-day money-back guarantee!</p>
+                        <p>Great question! The workbook includes a section on presenting activities to spark interest and allowing your child to explore at their own pace. Montessori is about following the child's interests, not forcing participation. We provide multiple variations of each activity type, so if one doesn't click, you can try another. Many parents are surprised to find their "difficult" child becomes completely absorbed when given the right activity and freedom to work independently.</p>
                     </div>
                 </details>
             </div>
@@ -844,13 +868,12 @@
 
     <!-- Final CTA -->
     <section class="final-cta">
-        <div class="blob blob-3"></div>
         <div class="container">
             <h2>Start Your Montessori Journey Today</h2>
-            <p>Join thousands of parents who are transforming their homes into engaging, independence-building environments</p>
+            <p>Transform everyday moments into meaningful learning experiences. Give your child the gift of independence, confidence, and a love of learning—starting right now.</p>
             <div class="price">$39.95</div>
-            <p>One-time payment • Instant digital download • 30-day money-back guarantee</p>
-            <a href="https://advaice.io" class="cta-button-white">Get Montie's Minds Now</a>
+            <p style="font-size: 1rem; opacity: 0.9; margin-bottom: 2rem;">One-time payment • Instant digital access • Money-back guarantee</p>
+            <a href="https://advaice.io" class="cta-button cta-button-light">Get Instant Access to Monties Minds</a>
         </div>
     </section>
 </body>
